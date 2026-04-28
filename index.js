@@ -2,7 +2,7 @@ const express = require("express");
 require("./database/db"); // Import the database connection from the db.js file
 let myModel = require("./Models/usermodel"); // Import the user model from the usermodel.js file
 const app = express();
-const port = 3000;
+const port = 9000;
 app.use(express.json());
 
 app.get("/api/users", async (req, res) => {
@@ -41,6 +41,12 @@ app.delete("/api/users/:userid", async (req, res) => {
   }
 });
 
+app.get("/showusers", async (req, res) => {
+  res.render("showuser.ejs"); // Render the showuser.ejs view when the /showusers route is accessed
+});
+app.get("/addusers", async (req, res) => {
+  res.render("adduser.ejs"); // Render the adduser.ejs view when the /addusers route is accessed
+});
 app.listen(port, () => {
   console.log(`Example app listening on port ${port}`);
 });
