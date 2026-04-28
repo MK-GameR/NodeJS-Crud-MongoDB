@@ -4,6 +4,7 @@ let myModel = require("./Models/usermodel"); // Import the user model from the u
 const app = express();
 const port = 9000;
 app.use(express.json());
+app.use(express.urlencoded());
 
 app.get("/api/users", async (req, res) => {
   // res.send("Fetching users...");
@@ -42,10 +43,25 @@ app.delete("/api/users/:userid", async (req, res) => {
 });
 
 app.get("/showusers", async (req, res) => {
-  res.render("showuser.ejs"); // Render the showuser.ejs view when the /showusers route is accessed
+  try {
+    let result = await myModel.find(); // Retrieve all users from the database using the user model
+    res.render("showuser.ejs", { data: result }); // Render the showuser.ejs view and pass the retrieved users as data to be displayed in the view
+  } catch (error) {
+    res.send(error); // If an error occurs, send the error as the response
+  }
 });
 app.get("/addusers", async (req, res) => {
   res.render("adduser.ejs"); // Render the adduser.ejs view when the /addusers route is accessed
+});
+
+app.post("/useractions", async (req, res) => {
+  try {
+    let instance = new myModel(req.body);
+    let result = await instance.save();
+    res.redirect("/showusers"); // Redirect to the /showusers route after successfully creating a new user
+  } catch (error) {
+    res.send(error);
+  }
 });
 app.listen(port, () => {
   console.log(`Example app listening on port ${port}`);

@@ -1,4 +1,45 @@
 <%- include('header.ejs') %>
 <div class="container">
   <h1>Add User</h1>
+  <form action="/useractions" method="POST" class="p-4 border rounded">
+    <!-- Name -->
+    <div class="mb-3">
+      <label class="form-label text-primary fw-bold">Name</label>
+      <input
+        type="text"
+        name="name"
+        class="form-control border border-primary"
+        placeholder="Enter your name"
+      />
+    </div>
+
+    <!-- Age -->
+    <div class="mb-3">
+      <label class="form-label text-success fw-bold">Age</label>
+      <input
+        type="number"
+        name="age"
+        class="form-control border border-success"
+        placeholder="Enter your age"
+      />
+    </div>
+
+    <!-- Place -->
+    <div class="mb-3">
+      <label class="form-label text-danger fw-bold">Place</label>
+      <input
+        type="text"
+        name="place"
+        class="form-control border border-danger"
+        placeholder="Enter your place"
+      />
+    </div>
+
+    <!-- Button -->
+    <div class="d-grid">
+      <button type="submit" class="btn btn-primary btn-lg shadow">
+        Submit
+      </button>
+    </div>
+  </form>
 </div>
