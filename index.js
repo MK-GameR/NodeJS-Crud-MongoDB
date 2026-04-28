@@ -1,8 +1,10 @@
 const express = require("express");
 require("./database/db"); // Import the database connection from the db.js file
+const cors = require("cors");
 let myModel = require("./Models/usermodel"); // Import the user model from the usermodel.js file
 const app = express();
 const port = 9000;
+app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded());
 
